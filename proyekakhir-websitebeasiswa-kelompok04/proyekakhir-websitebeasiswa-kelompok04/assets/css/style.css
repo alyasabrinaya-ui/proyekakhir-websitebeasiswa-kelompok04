@@ -1,0 +1,218 @@
+html { scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at 8% 12%, rgba(59,130,246,.22), transparent 28%),
+        radial-gradient(circle at 88% 6%, rgba(168,85,247,.18), transparent 30%),
+        radial-gradient(circle at 62% 96%, rgba(14,165,233,.16), transparent 28%),
+        linear-gradient(180deg, #f8fbff 0%, #eff6ff 44%, #f8fafc 100%);
+    color: #0f172a;
+}
+.aurora-bg {
+    position: fixed;
+    inset: -20% -10% auto -10%;
+    height: 28rem;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 22% 36%, rgba(37,99,235,.22), transparent 30%),
+        radial-gradient(circle at 78% 18%, rgba(217,70,239,.16), transparent 32%),
+        radial-gradient(circle at 50% 74%, rgba(34,211,238,.18), transparent 36%);
+    filter: blur(10px);
+}
+.brand-mark { background: linear-gradient(135deg, #2563eb, #7c3aed 60%, #06b6d4); }
+.hero-card { background: linear-gradient(135deg, #172554 0%, #2563eb 48%, #06b6d4 100%); }
+.hero-pattern { background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.5) 1px, transparent 0); background-size: 24px 24px; }
+.smart-grid { background-image: linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px); background-size: 22px 22px; }
+.glass-nav { position: relative; }
+.glass-nav:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255,255,255,.45), rgba(255,255,255,.12));
+    pointer-events: none;
+}
+.card-zoom { transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
+.card-zoom:hover { transform: translateY(-7px) scale(1.005); border-color: rgba(59,130,246,.35); box-shadow: 0 28px 70px rgba(30,64,175,.16); }
+.input-field { width: 100%; border-radius: 1.15rem; border: 0; background: rgba(248,250,252,.96); padding: .95rem 1rem; color: #0f172a; outline: none; box-shadow: inset 0 0 0 1px #dbeafe; transition: box-shadow .2s ease, background .2s ease, transform .2s ease; }
+.input-field:focus { background: white; box-shadow: inset 0 0 0 2px #2563eb, 0 14px 30px rgba(37,99,235,.10); }
+.input-field[type="file"] { padding: .8rem; cursor: pointer; }
+.label { margin-bottom: .5rem; display: block; font-size: .875rem; font-weight: 900; color: #334155; }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.prose-text br { display: block; content: ""; margin-top: .45rem; }
+.info-row { display: flex; gap: 1rem; align-items: flex-start; border-radius: 1.35rem; background: rgba(248,250,252,.95); padding: 1rem; box-shadow: inset 0 0 0 1px #e2e8f0; }
+.info-row span { display: grid; height: 2.6rem; width: 2.6rem; place-items: center; flex: none; border-radius: 1rem; background: white; color: #2563eb; font-weight: 900; box-shadow: inset 0 0 0 1px #dbeafe; }
+.info-row p, .mini-field p { font-size: .75rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+.info-row b, .mini-field b { margin-top: .18rem; display: block; color: #0f172a; }
+.mini-field { border-radius: 1.35rem; background: rgba(248,250,252,.95); padding: 1rem; box-shadow: inset 0 0 0 1px #e2e8f0; }
+.sidebar-link, .admin-link { display: flex; align-items: center; gap: .6rem; border-radius: 1.1rem; padding: .9rem 1rem; color: rgba(255,255,255,.86); font-weight: 800; transition: background .2s ease, transform .2s ease, box-shadow .2s ease; }
+.sidebar-link:hover, .admin-link:hover { background: rgba(255,255,255,.12); transform: translateX(2px); }
+.sidebar-link.active { background: rgba(255,255,255,.18); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.admin-link.active { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; box-shadow: 0 16px 34px rgba(37,99,235,.30); }
+.donut-chart { width: 190px; height: 190px; border-radius: 50%; background: conic-gradient(#2563eb 0 50%, #db2777 50% 100%); position: relative; box-shadow: 0 20px 50px rgba(37,99,235,.17); }
+.donut-chart:after { content: ""; position: absolute; inset: 42px; border-radius: 50%; background: white; box-shadow: inset 0 0 0 1px #e2e8f0; }
+.dot { display: inline-block; width: .72rem; height: .72rem; margin-right: .5rem; border-radius: 999px; vertical-align: middle; }
+.admin-shell { background: linear-gradient(180deg, #0f172a, #111827); }
+@media print {
+    nav, footer, form, button, .no-print, aside { display: none !important; }
+    body { background: white !important; }
+}
+
+.dashboard-hero {
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.24), transparent 24%),
+        radial-gradient(circle at 88% 12%, rgba(34,211,238,.28), transparent 28%),
+        linear-gradient(135deg, #172554 0%, #2563eb 48%, #06b6d4 100%);
+}
+.admin-hero {
+    background:
+        radial-gradient(circle at 16% 18%, rgba(255,255,255,.22), transparent 26%),
+        radial-gradient(circle at 88% 16%, rgba(168,85,247,.25), transparent 30%),
+        linear-gradient(135deg, #020617 0%, #1d4ed8 52%, #7c3aed 100%);
+}
+.section-card, .stat-card, .category-card {
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.section-card:hover, .stat-card:hover, .category-card:hover {
+    border-color: rgba(59,130,246,.22);
+    box-shadow: 0 26px 65px rgba(15,23,42,.10);
+}
+.donut-chart {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: conic-gradient(#2563eb 0 var(--akademik-pct, 50%), #db2777 var(--akademik-pct, 50%) 100%);
+    position: relative;
+    box-shadow: 0 20px 50px rgba(37,99,235,.17);
+}
+.donut-chart:after {
+    content: "";
+    position: absolute;
+    inset: 42px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: inset 0 0 0 1px #e2e8f0;
+}
+@media (max-width: 1023px) {
+    aside.sticky {
+        position: relative;
+        top: auto;
+        height: auto;
+        min-height: 0;
+    }
+}
+
+
+.beasiswa-toolbar {
+    border-radius: 2rem;
+    background: #ffffff;
+    padding: 1.5rem;
+    box-shadow: 0 20px 50px rgba(59, 130, 246, .08);
+    border: 1px solid #e2e8f0;
+}
+.beasiswa-toolbar__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, .95fr);
+    gap: 1rem;
+    align-items: end;
+}
+.beasiswa-toolbar__search {
+    width: 100%;
+}
+.beasiswa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+.beasiswa-card {
+    min-width: 0;
+}
+@media (max-width: 900px) {
+    .beasiswa-toolbar__head {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+}
+@media (max-width: 640px) {
+    .beasiswa-toolbar {
+        padding: 1.1rem;
+        border-radius: 1.5rem;
+    }
+    .beasiswa-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+.glass-nav:before {
+    display: none;
+}
+
+.wa-float {
+    position: fixed;
+    bottom: 1.75rem;
+    right: 1.75rem;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    background: #25D366;
+    color: #fff;
+    border-radius: 999px;
+    padding: .85rem 1.25rem .85rem 1rem;
+    font-size: .875rem;
+    font-weight: 900;
+    box-shadow: 0 8px 32px rgba(37, 211, 102, .45), 0 2px 8px rgba(0,0,0,.12);
+    text-decoration: none;
+    transition: transform .22s ease, box-shadow .22s ease, background .2s ease;
+    animation: wa-pop .5s cubic-bezier(.34,1.56,.64,1) .6s both;
+}
+.wa-float:hover {
+    background: #128C7E;
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 16px 48px rgba(37, 211, 102, .55), 0 4px 12px rgba(0,0,0,.15);
+}
+.wa-label { white-space: nowrap; }
+@keyframes wa-pop {
+    from { opacity: 0; transform: scale(.6) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@media (max-width: 480px) {
+    .wa-label { display: none; }
+    .wa-float { padding: .9rem; border-radius: 50%; width: 3.25rem; height: 3.25rem; justify-content: center; }
+}
+
+
+.pw-wrap { position: relative; }
+.pw-wrap .input-field { padding-right: 3rem; }
+.pw-toggle {
+    position: absolute;
+    right: .9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #94a3b8;
+    padding: .25rem;
+    display: flex;
+    align-items: center;
+    transition: color .18s;
+}
+.pw-toggle:hover { color: #2563eb; }
+
+
+.beasiswa-banner-title {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
